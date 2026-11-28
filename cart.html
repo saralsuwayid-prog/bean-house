@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean House | Shopping Cart</title>
+    <link rel="stylesheet" href="src/css/mySheet.css">
+    <script src="src/js/script.js"></script>
+    <link rel="icon" type="image/png" href="src/imgs/favicon.png">
+</head>
+<body>
+    <div class="header">
+        <a href="index.html"><img src="src/imgs/coffee-logo.png" alt="Bean House Logo" width="60" height="60"></a>
+        <h1>Bean House</h1>
+        <p>Specialty Coffee Crops</p>
+    </div>
+
+    <div class="nav_menu">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <div class="content">
+        <h2>Shopping Cart</h2>
+        <p>Choose your quantities, then click Calculate Total.</p>
+        <table>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td><img src="src/imgs/ethiopia.jpg" width="65" height="75" alt="Ethiopian Yirgacheffe"></td>
+                <td id="ethiopia">Ethiopian Yirgacheffe</td>
+                <td>65 <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+                <td>
+                    <select id="ethiopiaQty" name="ethiopiaQty">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><img src="src/imgs/colombia.jpg" width="65" height="75" alt="Colombian Huila"></td>
+                <td id="colombia">Colombian Huila</td>
+                <td>60 <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+                <td>
+                    <select id="colombiaQty" name="colombiaQty">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><img src="src/imgs/yemen.jpg" width="65" height="75" alt="Yemeni Harazi"></td>
+                <td id="yemen">Yemeni Harazi</td>
+                <td>85 <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+                <td>
+                    <select id="yemenQty" name="yemenQty">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td><img src="src/imgs/brazil.jpg" width="65" height="75" alt="Brazilian Mogiana"></td>
+                <td id="brazil">Brazilian Mogiana</td>
+                <td>55 <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+                <td>
+                    <select id="brazilQty" name="brazilQty">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+        <p><button type="button" onclick="calculateTotal()">Calculate Total</button></p>
+         <h3>Order Summary</h3>
+        <table>
+            <tr>
+                <td>Subtotal</td>
+                <td><span id="subtotal">0</span> <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+            </tr>
+            <tr>
+                <td>Discount</td>
+                <td>0 <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+            </tr>
+            <tr>
+                <td>Shipping</td>
+                <td><span id="shipping">0</span> <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></td>
+            </tr>
+            <tr>
+                <th>Total</th>
+                <th><span id="total">0</span> <img src="src/imgs/riyal.png" width="13" height="14" alt="SAR"></th>
+            </tr>
+        </table>
+        <hr>
+        <h2>Checkout Form</h2>
+        <p>Fill in your information to place your order.</p>
+        <form action="#" id="orderForm">
+            <p>
+                <label for="customer">Full Name:</label><br>
+                <input type="text" id="customer" name="customer" size="35">
+            </p>
+            <p>
+                <label for="phone">Phone Number:</label><br>
+                <input type="text" id="phone" name="phone" size="35">
+            </p>
+            <p>
+                <label for="city">City:</label><br>
+                <select id="city" name="city">
+                    <option value="">Choose a city</option>
+                    <option value="Riyadh">Riyadh</option>
+                    <option value="Jeddah">Jeddah</option>
+                    <option value="Dammam">Dammam</option>
+                </select>
+            </p>
+            <p>
+                <label for="address">Shipping Address:</label><br>
+                <textarea id="address" name="address" rows="4" cols="37"></textarea>
+            </p>
+            <p>Delivery Method:</p>
+            <p>
+                <input type="radio" name="delivery" value="standard" checked> Standard Delivery
+                <input type="radio" name="delivery" value="express"> Express Delivery
+            </p>
+            <p>
+                <input type="checkbox" id="agree" name="agree" value="yes">
+                I confirm that my information is correct.
+            </p>
+            <p>
+                <button type="button" onclick="placeOrder()">Place Order</button>
+                <input type="reset" value="Clear Form">
+            </p>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>Bean House | Riyadh, Saudi Arabia</p>
+        <p>Leen Alnatheer & Sara Alswed</p>
+        <p>CIS 201 - Fundamentals of Web Design</p>
+    </div>
+</body>
+</html>
